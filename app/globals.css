@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -23,6 +24,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Animação de flutuação */
 @keyframes float {
   0%,
   100% {
@@ -33,29 +35,32 @@ body {
     transform: translateY(-10px);
   }
 }
+
+/* Animação de sombra pulsante */
+@keyframes sombraAbrindo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(232, 91, 36, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(232, 91, 36, 0.45);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 91, 36, 0);
+  }
+}
+
+/* Chat flutuando e com sombra */
+.chat-animado {
+  animation:
+    float 2.5s ease-in-out infinite,
+    sombraAbrindo 2.5s ease-in-out infinite;
+}
+
+/* Container padrão do site */
 @layer components {
   .container-kairos {
     @apply mx-auto w-full max-w-[1200px] px-6;
   }
-}
-.animate-float {
-  animation: float 2.5s ease-in-out infinite;
-}
-
-@keyframes sombraAbrindo {
-  0% {
-    box-shadow: 0 0 0 0 rgba(224, 79, 17, 0);
-  }
-
-  50% {
-    box-shadow: 0 0 0 14px rgba(224, 79, 17, 0.45);
-  }
-
-  100% {
-    box-shadow: 0 0 0 0 rgba(224, 79, 17, 0);
-  }
-}
-
-.sombra-abrindo {
-  animation: sombraAbrindo 2.5s ease-in-out infinite;
 }
