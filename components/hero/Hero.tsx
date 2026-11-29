@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useChat } from "@/app/context/ChatContext";
@@ -12,7 +13,6 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative min-h-[100svh] pt-[80px] text-white"
     >
-      {/* Conteúdo da Hero */}
       <div className="container-kairos relative z-10 flex min-h-[calc(100svh-80px)] flex-col items-center justify-center py-10 sm:py-14 lg:py-16">
         {/* Título */}
         <h1
@@ -59,47 +59,38 @@ export default function Hero() {
         {/* Estatísticas */}
         <div
           aria-label="Indicadores da empresa"
-          className="mt-10 w-full min-w-0 sm:mt-12 lg:mt-14"
+          className="mt-10 w-full sm:mt-12 lg:mt-14"
         >
-          {/* Estatísticas */}
-          <div
-            aria-label="Indicadores da empresa"
-            className="mt-10 w-full sm:mt-12 lg:mt-14"
-          >
-            <div className="mx-auto w-full max-w-[550px] border-t border-white/30 pt-6">
-              <div className="grid grid-cols-3 gap-2 text-center sm:gap-4">
-                {/* Experiência */}
-                <div>
-                  <strong className="block text-lg font-bold sm:text-[26px] lg:text-[30px]">
-                    +15
-                  </strong>
+          <div className="mx-auto w-full max-w-[550px] border-t border-white/30 pt-6">
+            <div className="grid grid-cols-3 gap-2 text-center sm:gap-4">
+              {/* Experiência */}
+              <div>
+                <strong className="block text-[22px] font-bold leading-none sm:text-[30px]">
+                  +15
+                </strong>
+                <p className="mt-2 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
+                  Anos de experiência
+                </p>
+              </div>
 
-                  <p className="mt-1 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
-                    Anos de experiência
-                  </p>
-                </div>
+              {/* Clientes */}
+              <div>
+                <strong className="block text-[22px] font-bold leading-none sm:text-[30px]">
+                  +119
+                </strong>
+                <p className="mt-2 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
+                  Clientes satisfeitos
+                </p>
+              </div>
 
-                {/* Clientes */}
-                <div>
-                  <strong className="block text-lg font-bold sm:text-[26px] lg:text-[30px]">
-                    +119
-                  </strong>
-
-                  <p className="mt-1 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
-                    Clientes satisfeitos
-                  </p>
-                </div>
-
-                {/* Projetos */}
-                <div>
-                  <strong className="block text-lg font-bold sm:text-[26px] lg:text-[30px]">
-                    +257
-                  </strong>
-
-                  <p className="mt-1 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
-                    Projetos realizados
-                  </p>
-                </div>
+              {/* Projetos */}
+              <div>
+                <strong className="block text-[22px] font-bold leading-none sm:text-[30px]">
+                  +257
+                </strong>
+                <p className="mt-2 text-[9px] uppercase leading-tight sm:text-xs md:text-sm">
+                  Projetos realizados
+                </p>
               </div>
             </div>
           </div>
