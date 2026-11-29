@@ -6,7 +6,7 @@ import { useScroll } from "@/hooks/useScroll";
 // Imports
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Button from "../button/Button";
 
 // Propriedades do Header
@@ -44,7 +44,9 @@ export default function Header({ darkText = false }: HeaderProps) {
     : "border-white/20 bg-transparent";
 
   // Fecha o menu mobile
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = useCallback(() => {
+    setIsMenuOpen(false);
+  }, []);
 
   // Fecha o menu ao pressionar Escape
   useEffect(() => {
@@ -56,10 +58,8 @@ export default function Header({ darkText = false }: HeaderProps) {
 
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [closeMenu]);
 
   return (
     <header
@@ -130,31 +130,25 @@ export default function Header({ darkText = false }: HeaderProps) {
         id="menu-mobile"
         aria-label="Navegação mobile"
         inert={!isMenuOpen}
-        className={`overflow-hidden border-t transition-all duration-500 ease-out lg:hidden ${
-          isScrolled
-            ? "border-black/10 bg-white/95"
-            : "border-white/20 bg-black/90"
-        } ${
+        className={`absolute left-0 top-full w-full overflow-hidden border-t border-white/10 bg-black transition-all duration-500 ease-out lg:hidden ${
           isMenuOpen
             ? "max-h-[500px] translate-y-0 px-6 py-8 opacity-100"
             : "max-h-0 -translate-y-4 px-6 py-0 opacity-0"
         }`}
       >
-        <div
-          className={`flex flex-col items-center gap-6 transition-colors duration-500 ${textColor}`}
-        >
+        <div className="flex flex-col items-center gap-6 text-white">
           {navigation.map(({ label, href }) => (
             <Link
               key={href}
               href={href}
               onClick={closeMenu}
-              className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
+              className="rounded text-white transition-colors duration-300 hover:text-[var(--kairos-orange)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
             >
               {label}
             </Link>
           ))}
 
-          <Button href="/contato">Assistência Técnica</Button>
+          <Button href="/contact">Assistência Técnica</Button>
         </div>
       </nav>
     </header>

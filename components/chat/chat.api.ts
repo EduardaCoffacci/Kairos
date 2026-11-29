@@ -20,10 +20,7 @@ export async function createChatConversation(
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      visitorId,
-      name,
-    }),
+    body: JSON.stringify({ visitorId, name }),
   });
 
   if (!response.ok) {
