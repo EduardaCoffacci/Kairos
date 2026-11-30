@@ -113,15 +113,26 @@ export default function Header({ darkText = false }: HeaderProps) {
           aria-controls="menu-mobile"
           className="flex flex-col gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600 lg:hidden"
         >
-          {[1, 2, 3].map((line) => (
-            <span
-              key={line}
-              aria-hidden="true"
-              className={`h-[3px] w-7 rounded transition-colors duration-500 ${
-                lightHeader ? "bg-black" : "bg-white"
-              }`}
-            />
-          ))}
+          <span
+            aria-hidden="true"
+            className={`h-[3px] w-7 rounded transition-all duration-300 ${
+              lightHeader ? "bg-black" : "bg-white"
+            } ${isMenuOpen ? "translate-y-[9px] rotate-45" : ""}`}
+          />
+
+          <span
+            aria-hidden="true"
+            className={`h-[3px] w-7 rounded transition-all duration-300 ${
+              lightHeader ? "bg-black" : "bg-white"
+            } ${isMenuOpen ? "opacity-0" : ""}`}
+          />
+
+          <span
+            aria-hidden="true"
+            className={`h-[3px] w-7 rounded transition-all duration-300 ${
+              lightHeader ? "bg-black" : "bg-white"
+            } ${isMenuOpen ? "-translate-y-[9px] -rotate-45" : ""}`}
+          />
         </button>
       </div>
 
@@ -148,7 +159,14 @@ export default function Header({ darkText = false }: HeaderProps) {
             </Link>
           ))}
 
-          <Button href="/contact">Assistência Técnica</Button>
+          <Button
+            onClick={() => {
+              setIsChatOpen(true);
+              closeMenu();
+            }}
+          >
+            Assistência Técnica
+          </Button>
         </div>
       </nav>
     </header>

@@ -1,6 +1,10 @@
 
 "use client";
 
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Eye,
   EyeOff,
@@ -9,32 +13,36 @@ import {
   UserRound,
 } from "lucide-react";
 
+const loginSchema = z.object({
+  username: z.string().min(1, "Informe seu usuário."),
+  password: z.string().min(1, "Informe sua senha."),
+});
+
+export type LoginFormData = z.infer<typeof loginSchema>;
+
 type LoginFormProps = {
-  username: string;
-  password: string;
-  showPassword: boolean;
   loginLoading: boolean;
   error: string;
-  onUsernameChange: (value: string) => void;
-  onPasswordChange: (value: string) => void;
-  onTogglePassword: () => void;
-  onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  onSubmit: (data: LoginFormData) => void;
 };
 
 export default function LoginForm({
-  username,
-  password,
-  showPassword,
   loginLoading,
   error,
-  onUsernameChange,
-  onPasswordChange,
-  onTogglePassword,
   onSubmit,
 }: LoginFormProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  });
+
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      {/* Usuário */}
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
       <div>
         <label
           htmlFor="username"
@@ -52,16 +60,19 @@ export default function LoginForm({
             id="username"
             type="text"
             autoComplete="username"
-            value={username}
-            onChange={(e) => onUsernameChange(e.target.value)}
             placeholder="Digite seu usuário"
-            required
+            {...register("username")}
             className="w-full bg-transparent px-3 py-3.5 text-sm text-white outline-none placeholder:text-zinc-600"
           />
         </div>
+
+        {errors.username && (
+          <p className="mt-2 text-xs text-red-400">
+            {errors.username.message}
+          </p>
+        )}
       </div>
 
-      {/* Senha */}
       <div>
         <label
           htmlFor="password"
@@ -79,16 +90,14 @@ export default function LoginForm({
             id="password"
             type={showPassword ? "text" : "password"}
             autoComplete="current-password"
-            value={password}
-            onChange={(e) => onPasswordChange(e.target.value)}
             placeholder="Digite sua senha"
-            required
+            {...register("password")}
             className="w-full min-w-0 bg-transparent px-3 py-3.5 text-sm text-white outline-none placeholder:text-zinc-600"
           />
 
           <button
             type="button"
-            onClick={onTogglePassword}
+            onClick={() => setShowPassword((previous) => !previous)}
             aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
             className="mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-white/5 hover:text-white"
           >
@@ -99,9 +108,14 @@ export default function LoginForm({
             )}
           </button>
         </div>
+
+        {errors.password && (
+          <p className="mt-2 text-xs text-red-400">
+            {errors.password.message}
+          </p>
+        )}
       </div>
 
-      {/* Mensagem de erro */}
       {error && (
         <div
           role="alert"
@@ -115,7 +129,6 @@ export default function LoginForm({
         </div>
       )}
 
-      {/* Botão de entrar */}
       <button
         type="submit"
         disabled={loginLoading}
