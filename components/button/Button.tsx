@@ -10,14 +10,7 @@ interface ButtonProps {
   className?: string;
 }
 
-export default function Button({
-  children,
-  href,
-  variant = "primary",
-  type = "button",
-  onClick,
-  className = "",
-}: ButtonProps) {
+export default function Button({children, href,variant = "primary",type = "button", onClick, className = "",}: ButtonProps) {
   const styles = {
     primary: "bg-[var(--kairos-orange)] text-white hover:opacity-90",
     secondary:
