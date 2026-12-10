@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Header from "@/components/header/Header";
-import Footer from "@/components/footer/Footer";
-import Button from "@/components/button/Button";
+import Header from "@/components/site/header/Header";
+import Footer from "@/components/site/footer/Footer";
+import Button from "@/components/site/button/Button";
 import { ArrowRight } from "lucide-react";
 
 const applications = [

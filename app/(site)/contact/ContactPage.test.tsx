@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import ContactPage from "./page";
-import { ChatProvider } from "@/app/context/ChatContext";
+import { ChatProvider } from "@/app/(site)/context/ChatContext";
 
 describe("ContactPage", () => {
   it("deve renderizar o título da página", () => {

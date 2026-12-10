@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useChat } from "@/app/context/ChatContext";
+import { useChat } from "@/app/(site)/context/ChatContext";
 import Button from "../button/Button";
 import { ArrowRight } from "lucide-react";
 

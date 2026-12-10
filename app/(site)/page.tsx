@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Hero from "@/components/hero/Hero";
-import Header from "../components/header/Header";
-import DryingImportance from "@/components/drying-importance/DryingImportance";
-import DryingChallenges from "@/components/drying-challenges/DryingChallenges";
-import ChipBurners from "@/components/chip-burners/ChipBurners";
-import Footer from "@/components/footer/Footer";
+import Hero from "@/components/site/hero/Hero";
+import Header from "@/components/site/header/Header";
+import DryingImportance from "@/components/site/drying-importance/DryingImportance";
+import DryingChallenges from "@/components/site/drying-challenges/DryingChallenges";
+import ChipBurners from "@/components/site/chip-burners/ChipBurners";
+import Footer from "@/components/site/footer/Footer";
 
 export default function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);

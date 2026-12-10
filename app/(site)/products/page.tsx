@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import Footer from "@/components/footer/Footer";
-import Header from "@/components/header/Header";
-import Button from "@/components/button/Button";
+import Footer from "@/components/site/footer/Footer";
+import Header from "@/components/site/header/Header";
+import Button from "@/components/site/button/Button";
 import { ArrowRight } from "lucide-react";
 
 const products = [

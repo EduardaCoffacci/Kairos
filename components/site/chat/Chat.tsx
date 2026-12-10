@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useChat } from "@/app/context/ChatContext";
+import { useChat } from "@/app/(site)/context/ChatContext";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
@@ -40,8 +39,7 @@ export default function AtendenteWhatsApp() {
 
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
-  const [startingNewConversation, setStartingNewConversation] =
-    useState(false);
+  const [startingNewConversation, setStartingNewConversation] = useState(false);
   const [socketReady, setSocketReady] = useState(false);
 
   const [error, setError] = useState("");

@@ -1,4 +1,3 @@
-
 import {
   ArrowRight,
   ClipboardCheck,
@@ -13,9 +12,9 @@ import {
   Settings,
 } from "lucide-react";
 
-import Header from "@/components/header/Header";
-import Footer from "@/components/footer/Footer";
-import Button from "@/components/button/Button";
+import Header from "@/components/site/header/Header";
+import Footer from "@/components/site/footer/Footer";
+import Button from "@/components/site/button/Button";
 
 const servicos = [
   {
@@ -385,9 +384,9 @@ export default function ConsultoriaPage() {
             </p>
 
             <Button href="/contact" className="mt-8">
-  Solicitar atendimento
-  <ArrowRight size={18} />
-</Button>
+              Solicitar atendimento
+              <ArrowRight size={18} />
+            </Button>
           </div>
         </section>
       </main>

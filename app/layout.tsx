@@ -1,7 +1,7 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import AtendenteWhatsApp from "@/components/chat/Chat";
-import { ChatProvider } from "./context/ChatContext";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,22 +15,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kairos Indústria",
-  description:
-    "Soluções em engenharia térmica e aproveitamento de biomassa para geração de energia",
+  metadataBase: new URL("https://www.kairosindustrial.com.br"),
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <ChatProvider>
-          {children}
-          <AtendenteWhatsApp />
-        </ChatProvider>
+      <body className="flex min-h-full flex-col">
+        {children}
       </body>
     </html>
   );

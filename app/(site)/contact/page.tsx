@@ -17,8 +17,8 @@ import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import Header from "@/components/header/Header";
-import Footer from "@/components/footer/Footer";
+import Header from "@/components/site/header/Header";
+import Footer from "@/components/site/footer/Footer";
 
 const equipment = [
   "Moega",
