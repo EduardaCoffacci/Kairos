@@ -13,8 +13,9 @@ Aplicação web institucional desenvolvida para apresentar soluções, produtos 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
-
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
   <br />
@@ -64,8 +65,6 @@ Além do site institucional, a aplicação possui um painel administrativo para 
 A aplicação utiliza uma arquitetura desacoplada, separando a interface, as regras de negócio, a comunicação e a persistência de dados.
 
  <div align="center">
-
-```text
 ┌──────────────────────────────┐
 │           FRONTEND           │
 │        Next.js + React       │
@@ -82,11 +81,12 @@ A aplicação utiliza uma arquitetura desacoplada, separando a interface, as reg
 │          Autorização         │
 └──────────────┬───────────────┘
                │
-┌──────────────▼───────────────┐
-│           MongoDB            │
-│           Mongoose           │
-└──────────────────────────────┘
-
+        ┌──────┴──────┐
+        │             │
+┌───────▼───────┐ ┌───▼───────────┐
+│  PostgreSQL   │ │    MongoDB    │
+│    TypeORM    │ │   Mongoose    │
+└───────────────┘ └───────────────┘
 
           COMUNICAÇÃO
            EM TEMPO REAL
@@ -96,7 +96,6 @@ A aplicação utiliza uma arquitetura desacoplada, separando a interface, as reg
           WebSockets
               ↕
           Socket.IO
-```
 
 </div>
 
@@ -128,6 +127,7 @@ A aplicação utiliza uma arquitetura desacoplada, separando a interface, as reg
 | Node.js           | Ambiente de execução           |
 | NestJS            | Framework backend              |
 | TypeScript        | Tipagem estática               |
+| PostgreSQL        | Banco de dados relacional      |
 | TypeORM           | Mapeamento objeto-relacional   |
 | MongoDB           | Banco de dados NoSQL           |
 | Mongoose          | Modelagem de documentos        |
@@ -144,9 +144,9 @@ A aplicação utiliza uma arquitetura desacoplada, separando a interface, as reg
 
 ### Ferramentas e Qualidade de Código
 
-- **Versionamento:** Git e GitHub
-- **Padronização e qualidade:** ESLint e Prettier
-- **Testes de Frontend:** Jest, React Testing Library e Playwright
+- **Versionamento e colaboração:** Git e GitHub.
+- **Padronização e qualidade:** ESLint e Prettier.
+- **Testes de Frontend:** Jest, React Testing Library e Playwright.
 
 ## Organização dos projetos
 
