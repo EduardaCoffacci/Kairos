@@ -64,7 +64,9 @@ Além do site institucional, a aplicação possui um painel administrativo para 
 
 A aplicação utiliza uma arquitetura desacoplada, separando a interface, as regras de negócio, a comunicação e a persistência de dados.
 
- <div align="center">
+<div align="center">
+
+```text
 ┌──────────────────────────────┐
 │           FRONTEND           │
 │        Next.js + React       │
@@ -96,6 +98,7 @@ A aplicação utiliza uma arquitetura desacoplada, separando a interface, as reg
           WebSockets
               ↕
           Socket.IO
+```
 
 </div>
 
