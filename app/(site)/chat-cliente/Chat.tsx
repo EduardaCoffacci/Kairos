@@ -48,17 +48,17 @@ export default function AtendenteWhatsApp() {
   const socketRef = useRef<Socket | null>(null);
 
   // Evita mensagens duplicadas.
-  const addMessage = useCallback((incoming: Message) => {
-    setMessages((current) => {
-      if (current.some((item) => item._id === incoming._id)) {
-        return current;
-      }
 
-      return [...current, incoming];
-    });
+  const addMessage = useCallback((incoming: Message) => {
+    setMessages((current) =>
+      current.some((item) => item._id === incoming._id)
+        ? current
+        : [...current, incoming],
+    );
   }, []);
 
   // Recupera uma conversa existente, se houver.
+
   useEffect(() => {
     let cancelled = false;
 
@@ -82,43 +82,40 @@ export default function AtendenteWhatsApp() {
           CHAT_CONFIG.visitorTokenStorageKey,
         );
 
-        let activeConversation: Conversation | null = null;
-
-        if (conversationId && visitorToken) {
-          try {
-            const saved = await fetchVisitorConversation(
-              conversationId,
-              visitorToken,
-            );
-
-            if (
-              saved._id === conversationId &&
-              saved.visitorId === visitorId &&
-              saved.status === "open"
-            ) {
-              activeConversation = saved;
-            }
-          } catch (err) {
-            console.warn("Falha ao recuperar a conversa:", err);
-          }
-        }
-
-        if (cancelled) return;
-
-        if (!activeConversation || !visitorToken) {
+        if (!conversationId || !visitorToken) {
           localStorage.removeItem(CHAT_CONFIG.conversationStorageKey);
           localStorage.removeItem(CHAT_CONFIG.visitorTokenStorageKey);
 
           setConversation(null);
           setMessages([]);
-
           return;
         }
 
-        setConversation(activeConversation);
+        const saved = await fetchVisitorConversation(
+          conversationId,
+          visitorToken,
+        );
+
+        if (cancelled) return;
+
+        const isValid =
+          saved._id === conversationId &&
+          saved.visitorId === visitorId &&
+          saved.status === "open";
+
+        if (!isValid) {
+          localStorage.removeItem(CHAT_CONFIG.conversationStorageKey);
+          localStorage.removeItem(CHAT_CONFIG.visitorTokenStorageKey);
+
+          setConversation(null);
+          setMessages([]);
+          return;
+        }
+
+        setConversation(saved);
 
         const history = await fetchConversationMessages(
-          activeConversation._id,
+          saved._id,
           visitorToken,
         );
 
@@ -172,7 +169,10 @@ export default function AtendenteWhatsApp() {
         localStorage.setItem(CHAT_CONFIG.visitorStorageKey, visitorId);
       }
 
-      const result = await createChatConversation(visitorId, name);
+      const result = await createChatConversation({
+        name,
+        visitorId,
+      });
 
       if (!result.conversation?._id || !result.visitorToken) {
         throw new Error("A API não retornou a conversa e o token esperados.");
@@ -340,7 +340,50 @@ export default function AtendenteWhatsApp() {
     };
   }, [conversation, addMessage]);
 
-  // Envia mensagens pelo Socket.IO.
+  // Atualiza o estado quando a conversa não está mais disponível.
+  function handleClosedConversation(conversationId: string) {
+    setConversation((current) => {
+      if (!current || current._id !== conversationId) {
+        return current;
+      }
+
+      return {
+        ...current,
+        status: "closed",
+      };
+    });
+
+    setClosedNotice(
+      "Este atendimento não está mais disponível. Inicie um novo atendimento para continuar.",
+    );
+
+    setError("");
+    setSocketReady(false);
+    setMessage("");
+  }
+
+  // Verifica se o backend retornou um erro de conversa encerrada.
+  function isConversationUnavailable(message: string) {
+    const unavailableMessages = [
+      "Conversa encerrada ou autorização inválida.",
+      "Token inválido ou conversa fechada.",
+      "Este atendimento foi encerrado pela equipe.",
+    ];
+
+    return unavailableMessages.includes(message);
+  }
+
+  // Define a mensagem de erro que será exibida ao visitante.
+  function getSendErrorMessage(err: Error | null, responseMessage: string) {
+    if (err) {
+      return "Não foi possível enviar a mensagem. Verifique sua conexão e tente novamente.";
+    }
+
+    return (
+      responseMessage || "Não foi possível enviar a mensagem. Tente novamente."
+    );
+  }
+
   function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -348,15 +391,10 @@ export default function AtendenteWhatsApp() {
     const currentConversation = conversation;
     const socket = socketRef.current;
 
-    if (!content || !currentConversation || sending) {
-      return;
-    }
+    if (!content || !currentConversation || sending) return;
 
     if (currentConversation.status !== "open") {
-      setClosedNotice(
-        "Este atendimento não está mais disponível. Inicie um novo atendimento para continuar.",
-      );
-
+      handleClosedConversation(currentConversation._id);
       return;
     }
 
@@ -381,42 +419,12 @@ export default function AtendenteWhatsApp() {
           const responseMessage =
             typeof response?.message === "string" ? response.message : "";
 
-          const conversationUnavailable = [
-            "Conversa encerrada ou autorização inválida.",
-            "Token inválido ou conversa fechada.",
-            "Este atendimento foi encerrado pela equipe.",
-          ].includes(responseMessage);
-
-          if (conversationUnavailable) {
-            setConversation((current) => {
-              if (!current || current._id !== currentConversation._id) {
-                return current;
-              }
-
-              return {
-                ...current,
-                status: "closed",
-              };
-            });
-
-            setClosedNotice(
-              "Este atendimento não está mais disponível. Inicie um novo atendimento para continuar.",
-            );
-
-            setError("");
-            setSocketReady(false);
-            setMessage("");
-
+          if (isConversationUnavailable(responseMessage)) {
+            handleClosedConversation(currentConversation._id);
             return;
           }
 
-          setError(
-            err
-              ? "Não foi possível enviar a mensagem. Verifique sua conexão e tente novamente."
-              : responseMessage ||
-                  "Não foi possível enviar a mensagem. Tente novamente.",
-          );
-
+          setError(getSendErrorMessage(err, responseMessage));
           return;
         }
 

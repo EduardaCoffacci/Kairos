@@ -5,6 +5,7 @@ import type {
   Conversation,
   Message,
   CreateConversationResponse,
+  CreateConversationData
 } from "./chat.types";
 
 
@@ -12,15 +13,14 @@ const API_URL = CHAT_CONFIG.apiUrl;
 
 // Criar uma nova conversa
 export async function createChatConversation(
-  visitorId: string,
-  name: string,
+  data:CreateConversationData
 ): Promise<CreateConversationResponse> {
   const response = await fetch(`${API_URL}/chat/conversations`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ visitorId, name }),
+    body: JSON.stringify({ data }),
   });
 
   if (!response.ok) {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ChatProvider } from "./context/ChatContext";
-import AtendenteWhatsApp from "@/components/site/chat/Chat";
+import AtendenteWhatsApp from "@/app/(site)/chat-cliente/Chat";
 
 interface SiteLayoutProps {
   children: ReactNode;

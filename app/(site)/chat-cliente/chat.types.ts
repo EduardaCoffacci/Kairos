@@ -37,3 +37,10 @@ export type ConversationClosedPayload = {
   conversationId: string;
   message: string;
 };
+
+export type CreateConversationData  = {
+  name: string;
+  visitorId: string;
+};
+
+
