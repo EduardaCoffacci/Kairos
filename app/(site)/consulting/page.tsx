@@ -16,6 +16,7 @@ import Header from "@/components/site/header/Header";
 import Footer from "@/components/site/footer/Footer";
 import Button from "@/components/site/button/Button";
 
+// Serviços oferecidos pela Kairos.
 const servicos = [
   {
     icon: ClipboardCheck,
@@ -37,12 +38,13 @@ const servicos = [
   },
 ];
 
+// Equipamentos e processos avaliados durante a visita.
 const avaliacoes = [
   {
     icon: Flame,
     titulo: "Sistemas de queima",
     descricao:
-      "Avaliação de fornalhas, sistemas de combustão e equipamentos utilizados na queima de biomassa.",
+      "Avaliação de sistemas de combustão e equipamentos utilizados na queima de biomassa.",
   },
   {
     icon: Wheat,
@@ -58,6 +60,7 @@ const avaliacoes = [
   },
 ];
 
+// Etapas do atendimento.
 const etapas = [
   {
     numero: "01",
@@ -89,12 +92,20 @@ const etapas = [
   },
 ];
 
+// Diferenciais do atendimento.
+const diferenciais = [
+  { titulo: "Visita presencial à empresa" },
+  { titulo: "Avaliação dos equipamentos" },
+  { titulo: "Apresentação das soluções recomendadas" },
+  { titulo: "Execução mediante aprovação" },
+];
+
 export default function ConsultoriaPage() {
   return (
     <>
       <Header darkText />
 
-      <main className="bg-white text-[#222222] pt-20">
+      <main className="bg-white pt-20 text-[#222222]">
         {/* APRESENTAÇÃO */}
         <section className="border-b border-gray-200">
           <div className="container-kairos py-20 md:py-24">
@@ -117,7 +128,7 @@ export default function ConsultoriaPage() {
               <div className="mt-9 flex flex-wrap gap-4">
                 <Button href="/contato">
                   Solicitar avaliação
-                  <ArrowRight size={18} />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Button>
 
                 <Button href="#como-funciona" variant="secondary">
@@ -145,8 +156,8 @@ export default function ConsultoriaPage() {
               <div className="space-y-5 text-base leading-8 text-gray-600">
                 <p>
                   Nosso atendimento é direcionado a indústrias que utilizam
-                  fornalhas, caldeiras e sistemas térmicos alimentados por
-                  biomassa, como cavaco de madeira e resíduos de milho.
+                  sistemas térmicos alimentados por biomassa, como cavaco de
+                  madeira e serragem.
                 </p>
 
                 <p>
@@ -183,30 +194,24 @@ export default function ConsultoriaPage() {
             </div>
 
             <div className="mt-10 grid gap-8 md:grid-cols-3">
-              {avaliacoes.map((item) => {
-                const Icon = item.icon;
+              {avaliacoes.map(({ titulo, descricao, icon: Icon }) => (
+                <article key={titulo} className="border-t border-gray-300 pt-6">
+                  <Icon
+                    size={30}
+                    className="text-[var(--kairos-orange)]"
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
 
-                return (
-                  <article
-                    key={item.titulo}
-                    className="border-t border-gray-300 pt-6"
-                  >
-                    <Icon
-                      size={30}
-                      className="text-[var(--kairos-orange)]"
-                      strokeWidth={1.7}
-                    />
+                  <h3 className="mt-5 text-xl font-bold text-[#222222]">
+                    {titulo}
+                  </h3>
 
-                    <h3 className="mt-5 text-xl font-bold text-[#222222]">
-                      {item.titulo}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-gray-600">
-                      {item.descricao}
-                    </p>
-                  </article>
-                );
-              })}
+                  <p className="mt-3 text-sm leading-7 text-gray-600">
+                    {descricao}
+                  </p>
+                </article>
+              ))}
             </div>
 
             <div className="mt-10 rounded border border-gray-200 bg-white p-6">
@@ -240,30 +245,27 @@ export default function ConsultoriaPage() {
             </div>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {servicos.map((servico) => {
-                const Icon = servico.icon;
+              {servicos.map(({ titulo, descricao, icon: Icon }) => (
+                <article
+                  key={titulo}
+                  className="rounded border border-gray-200 bg-gray-50 p-7 transition hover:border-[var(--kairos-orange)]"
+                >
+                  <Icon
+                    size={30}
+                    strokeWidth={1.7}
+                    className="text-[var(--kairos-orange)]"
+                    aria-hidden="true"
+                  />
 
-                return (
-                  <article
-                    key={servico.titulo}
-                    className="rounded border border-gray-200 bg-gray-50 p-7 transition hover:border-[var(--kairos-orange)]"
-                  >
-                    <Icon
-                      size={30}
-                      strokeWidth={1.7}
-                      className="text-[var(--kairos-orange)]"
-                    />
+                  <h3 className="mt-5 text-xl font-bold text-[#222222]">
+                    {titulo}
+                  </h3>
 
-                    <h3 className="mt-5 text-xl font-bold text-[#222222]">
-                      {servico.titulo}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-7 text-gray-600">
-                      {servico.descricao}
-                    </p>
-                  </article>
-                );
-              })}
+                  <p className="mt-3 text-sm leading-7 text-gray-600">
+                    {descricao}
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -290,34 +292,30 @@ export default function ConsultoriaPage() {
             </div>
 
             <div className="mt-12 space-y-0">
-              {etapas.map((etapa) => {
-                const Icon = etapa.icon;
+              {etapas.map(({ numero, titulo, descricao, icon: Icon }) => (
+                <article
+                  key={numero}
+                  className="grid gap-5 border-t border-gray-300 py-8 md:grid-cols-[70px_65px_1fr] md:items-start md:gap-8"
+                >
+                  <span className="text-2xl font-bold text-[var(--kairos-orange)]">
+                    {numero}
+                  </span>
 
-                return (
-                  <article
-                    key={etapa.numero}
-                    className="grid gap-5 border-t border-gray-300 py-8 md:grid-cols-[70px_65px_1fr] md:items-start md:gap-8"
-                  >
-                    <span className="text-2xl font-bold text-[var(--kairos-orange)]">
-                      {etapa.numero}
-                    </span>
+                  <div className="flex h-12 w-12 items-center justify-center rounded bg-orange-100 text-[var(--kairos-orange)]">
+                    <Icon size={24} aria-hidden="true" />
+                  </div>
 
-                    <div className="flex h-12 w-12 items-center justify-center rounded bg-orange-100 text-[var(--kairos-orange)]">
-                      <Icon size={24} />
-                    </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-[#222222]">
+                      {titulo}
+                    </h3>
 
-                    <div>
-                      <h3 className="text-xl font-bold text-[#222222]">
-                        {etapa.titulo}
-                      </h3>
-
-                      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-                        {etapa.descricao}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
+                    <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+                      {descricao}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -346,18 +344,15 @@ export default function ConsultoriaPage() {
                 </p>
 
                 <div className="mt-6 space-y-3">
-                  {[
-                    "Visita presencial à empresa",
-                    "Avaliação dos equipamentos",
-                    "Apresentação das soluções recomendadas",
-                    "Execução mediante aprovação",
-                  ].map((item) => (
-                    <div key={item} className="flex items-center gap-3">
+                  {diferenciais.map(({ titulo }) => (
+                    <div key={titulo} className="flex items-center gap-3">
                       <CheckCircle2
                         size={19}
                         className="shrink-0 text-[var(--kairos-orange)]"
+                        aria-hidden="true"
                       />
-                      <span className="text-sm text-gray-700">{item}</span>
+
+                      <span>{titulo}</span>
                     </div>
                   ))}
                 </div>
@@ -383,9 +378,9 @@ export default function ConsultoriaPage() {
               poderá conversar com você sobre a necessidade da sua indústria.
             </p>
 
-            <Button href="/contact" className="mt-8">
+            <Button href="/contato" className="mt-8">
               Solicitar atendimento
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </Button>
           </div>
         </section>
